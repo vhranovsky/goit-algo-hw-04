@@ -3,7 +3,7 @@ import random
 
 
 # 1. Реалізація сортування вставками (Insertion Sort)
-def insertion_sort(arr: list)-> list: 
+def insertion_sort(arr: list) -> list:
     for i in range(1, len(arr)):
         key = arr[i]
         j = i - 1
@@ -26,7 +26,7 @@ def merge_sort(arr: list):
     return merge(merge_sort(left_half), merge_sort(right_half))
 
 
-def merge(left: list, right: list)-> list:
+def merge(left: list, right: list) -> list:
     merged = []
     left_index = 0
     right_index = 0
@@ -41,7 +41,7 @@ def merge(left: list, right: list)-> list:
 
     merged.extend(left[left_index:])
     merged.extend(right[right_index:])
-    
+
     return merged
 
 
@@ -50,27 +50,28 @@ def get_random_array(length):
 
 
 def main():
-    sizes = [100, 1000, 5000] 
-    
-    print(f"{'Algorithm':<20} | {'Size':<10} | {'Time (sec)':<15}")
-    print("-" * 50)
+    sizes = [100, 1000, 5000]
+
+    print("-" * 60)
+    print(f"{'Алгоритм':<20} | {'Розмір масиву':<15} | {'Час виконання (sec)':<15}")
+    print("-" * 60)
 
     for size in sizes:
         data = get_random_array(size)
-        
+
         # Вимірюємо Insertion Sort
         t_insert = timeit.timeit(lambda: insertion_sort(data[:]), number=5)
-        print(f"{'Insertion Sort':<20} | {size:<10} | {t_insert:.5f}")
+        print(f"{'Insertion Sort':<20} | {size:<15} | {t_insert:.5f}")
 
         # Вимірюємо Merge Sort
         t_merge = timeit.timeit(lambda: merge_sort(data[:]), number=5)
-        print(f"{'Merge Sort':<20} | {size:<10} | {t_merge:.5f}")
+        print(f"{'Merge Sort':<20} | {size:<15} | {t_merge:.5f}")
 
         # Вимірюємо вубудований sorted (Timsort)
         t_timsort = timeit.timeit(lambda: sorted(data[:]), number=5)
-        print(f"{'Timsort (Built-in)':<20} | {size:<10} | {t_timsort:.5f}")
-        
-        print("-" * 50)
+        print(f"{'Timsort (Built-in)':<20} | {size:<15} | {t_timsort:.5f}")
+
+        print("-" * 60)
 
 
 if __name__ == "__main__":

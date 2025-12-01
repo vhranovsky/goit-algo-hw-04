@@ -8,7 +8,7 @@ def merge_k_lists(lists):
 
     for i, lst in enumerate(lists):
         if lst:
-            heapq.heappush(min_heap, (lst[0],lst,0))
+            heapq.heappush(min_heap, (lst[0], lst, 0))
 
     merged_list = []
     while min_heap:
@@ -16,7 +16,7 @@ def merge_k_lists(lists):
         merged_list.append(val)
         index += 1
         if index < len(lst):
-            heapq.heappush(min_heap, (lst[index],lst,index))
+            heapq.heappush(min_heap, (lst[index], lst, index))
 
     return merged_list
 
